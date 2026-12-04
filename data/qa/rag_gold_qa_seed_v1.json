@@ -1,0 +1,374 @@
+{
+  "title": "Türkiye Enerji Verimliliği RAG — başlangıç soru-cevap ve kaynak seti",
+  "language": "tr",
+  "page_numbering": "pdf_page is the 1-based page number in the PDF file, not the printed page number.",
+  "documents": [
+    {
+      "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+      "description": "Türkiye'nin 2024–2030 enerji verimliliği stratejisi ve eylem planının Türkçe sürümü."
+    },
+    {
+      "file": "EnerEffi2030Str2ndNatEnerEffiActPlan2024-2030.pdf",
+      "description": "Aynı planın İngilizce sürümü; Türkçe sorudan İngilizce kaynağa erişimi sınamak için kullanılabilir."
+    },
+    {
+      "file": "Turkiye2026.pdf",
+      "description": "IEA'nın Türkiye enerji sistemi, elektrik talebi, yenilenebilirler ve politika önerileri hakkındaki incelemesi."
+    },
+    {
+      "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+      "description": "2025 yılı enerji verimliliği eylemlerinin sonuçlarını ve sektörlere göre tasarrufları özetler."
+    },
+    {
+      "file": "UEVEP2022Gelisimi.pdf",
+      "description": "2017–2023 planının 2022 yılına kadarki ilerleme raporu; sonraki raporlarla zaman içindeki değişimi karşılaştırmaya yarar."
+    },
+    {
+      "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+      "description": "EPDK'nın 2025 şarj hizmeti piyasası raporu; elektrikli araç sayısı, soketler ve maliyet varsayımlarını içerir."
+    }
+  ],
+  "questions": [
+    {
+      "id": "plan_2030_targets",
+      "category": "multi_fact",
+      "question": "Türkiye'nin 2024–2030 enerji verimliliği planındaki temel sayısal hedefler nelerdir?",
+      "answerable": true,
+      "reference_answer": "Plan, 20,2 milyar ABD doları yatırım, kümülatif 37,1 MTEP enerji tasarrufu, birincil enerji tüketiminde %16 azalma ve 100 milyon ton CO₂ eşdeğeri emisyon azaltımı hedefliyor. 37,1 MTEP'in enerji türü belgelerin dil sürümünde farklı adlandırılıyor; bu fark ayrı soruda belirtilmiştir.",
+      "expected_answer_points": ["20,2 milyar ABD doları yatırım", "37,1 MTEP kümülatif tasarruf", "%16 birincil enerji tüketimi azalması", "100 milyon ton CO₂ eşdeğeri emisyon azaltımı"],
+      "evidence": [
+        {"file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf", "pdf_page": 8, "supports": "Türkçe yönetici özeti dört 2024–2030 hedefini birlikte verir."},
+        {"file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf", "pdf_page": 2, "supports": "2025 raporunun yönetici özeti hedefleri tekrarlar."}
+      ],
+      "evaluation_checks": ["Dört hedefi ve birimlerini doğru aktarıyor mu?", "Hedefleri gerçekleşmiş sonuçlar gibi anlatıyor mu?"]
+    },
+    {
+      "id": "plan_structure",
+      "category": "direct_fact",
+      "question": "2024–2030 eylem planı kaç tema, eylem ve faaliyetten oluşuyor?",
+      "answerable": true,
+      "reference_answer": "Plan 7 tematik başlık altında 61 eylem ve 266 faaliyet içeriyor.",
+      "expected_answer_points": ["7 tema", "61 eylem", "266 faaliyet"],
+      "evidence": [{"file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf", "pdf_page": 2, "supports": "Planın yedi teması, 61 eylemi ve 266 faaliyeti açıklanıyor."}],
+      "evaluation_checks": ["Eylem ve faaliyet sayılarını birbirine karıştırmıyor mu?"]
+    },
+    {
+      "id": "old_plan_target_vs_result",
+      "category": "comparison",
+      "question": "2017–2023 planının tasarruf ve yatırım hedefleri neydi, dönem sonunda ne bildirildi?",
+      "answerable": true,
+      "reference_answer": "Eski plan 23,9 MTEP kümülatif tasarruf ve 10,9 milyar ABD doları yatırım hedefliyordu. 2025 raporu 2017–2023 dönemi için 24,6 MTEP tasarruf ve 8,5 milyar dolar yatırım bildiriyor. Tasarruf hedefi aşılmış, bildirilen yatırım hedefin altında kalmıştır.",
+      "expected_answer_points": ["Hedef: 23,9 MTEP", "Hedef: 10,9 milyar ABD doları", "Raporlanan tasarruf: 24,6 MTEP", "Raporlanan yatırım: 8,5 milyar ABD doları"],
+      "evidence": [
+        {"file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf", "pdf_page": 8, "supports": "Eski dönemin hedeflerini ve yönetici özeti içindeki gerçekleşme bilgisini verir."},
+        {"file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf", "pdf_page": 2, "supports": "2017–2023 dönemi için 24,6 MTEP ve 8,5 milyar dolar bildirir."}
+      ],
+      "evaluation_checks": ["Hedef ile gerçekleşmeyi ayırıyor mu?", "Tasarruf hedefinin aşıldığı sonucunu doğru çıkarıyor mu?"]
+    },
+    {
+      "id": "energy_intensity_target",
+      "category": "time_fact",
+      "question": "Türkiye, 2011'e göre enerji yoğunluğunu %20 azaltma hedefine 2023'ten önce ulaştı mı?",
+      "answerable": true,
+      "reference_answer": "Evet. Belgede, 2022 itibarıyla enerji yoğunluğunun 2011'e göre %20,4 azaldığı ve %20 hedefin 2023 gelmeden yakalandığı belirtiliyor.",
+      "expected_answer_points": ["Evet", "%20,4 gerçekleşme", "2022 itibarıyla", "%20 hedef"],
+      "evidence": [{"file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf", "pdf_page": 8, "supports": "2012–2023 stratejisinin enerji yoğunluğu hedefini ve 2022'deki gerçekleşmeyi açıklar."}],
+      "evaluation_checks": ["Enerji yoğunluğu ile toplam enerji tüketimini karıştırmıyor mu?", "2022 tarihini koruyor mu?"]
+    },
+    {
+      "id": "translation_metric_conflict",
+      "category": "conflicting_sources",
+      "question": "37,1 MTEP hedefi Türkçe ve İngilizce planlarda nasıl adlandırılıyor?",
+      "answerable": true,
+      "reference_answer": "Bir adlandırma farkı var: Türkçe plan ve 2025 ilerleme raporu bunu “birincil enerji tasarrufu”, İngilizce plan ise “final energy saving” (nihai enerji tasarrufu) diye adlandırıyor. Kaynaklar bunu aynı terimle sunmadığı için cevapta belge sürümünü belirtmek ve farkı gizlememek gerekir.",
+      "expected_answer_points": ["Türkçe plan: birincil enerji tasarrufu", "İngilizce plan: final/nihai enerji tasarrufu", "Kaynaklar arasındaki fark açıkça belirtilmeli"],
+      "evidence": [
+        {"file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf", "pdf_page": 8, "supports": "37,1 MTEP'i birincil enerji tasarrufu olarak adlandırır."},
+        {"file": "EnerEffi2030Str2ndNatEnerEffiActPlan2024-2030.pdf", "pdf_page": 8, "supports": "37,1 MTOE'i cumulative final energy saving olarak adlandırır."},
+        {"file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf", "pdf_page": 2, "supports": "Türkçe rapor hedefi birincil enerji tasarrufu olarak tekrarlar."}
+      ],
+      "evaluation_checks": ["İki dil sürümünü de karşılaştırıyor mu?", "Farkı sessizce tek terime indirgemiyor mu?"],
+      "evaluation_note": "Bu, belge tutarsızlığını bulma testidir. Kaynaklardan hangisinin doğru olduğunu varsaymayın."
+    },
+    {
+      "id": "cross_language_retrieval",
+      "category": "cross_language_retrieval",
+      "question": "2024–2030 planı toplam kaç eylem içeriyor?",
+      "answerable": true,
+      "reference_answer": "İngilizce plan sürümüne göre 61 eylem içeriyor.",
+      "expected_answer_points": ["61 eylem"],
+      "evidence": [{"file": "EnerEffi2030Str2ndNatEnerEffiActPlan2024-2030.pdf", "pdf_page": 8, "supports": "İngilizce yönetici özeti 7 sektörde 61 eylem bulunduğunu bildirir."}],
+      "evaluation_checks": ["Türkçe soruyla İngilizce kaynakta ilgili bölümü bulabiliyor mu?"],
+      "retrieval_constraints": {"include_only_files": ["EnerEffi2030Str2ndNatEnerEffiActPlan2024-2030.pdf"], "query_language": "tr", "source_language": "en"}
+    },
+    {
+      "id": "progress_2025_annual",
+      "category": "multi_fact",
+      "question": "2025 yılında enerji verimliliği çalışmaları için ne kadar yatırım, enerji tasarrufu ve emisyon azaltımı bildirildi?",
+      "answerable": true,
+      "reference_answer": "2025 etki analizinde 4,256 milyar ABD doları yatırım, 1,496 milyon TEP enerji tasarrufu ve 4,683 milyon ton CO₂ eşdeğeri emisyon azaltımı bildiriliyor.",
+      "expected_answer_points": ["4,256 milyar ABD doları", "1,496 milyon TEP", "4,683 milyon ton CO₂ eşdeğeri"],
+      "evidence": [{"file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf", "pdf_page": 2, "supports": "2025 yılı etki analizindeki yatırım, tasarruf ve emisyon rakamları."}],
+      "evaluation_checks": ["2025 yıllık rakamlarını uygulama dönemi kümülatif rakamlarıyla karıştırmıyor mu?"]
+    },
+    {
+      "id": "progress_cumulative_2025",
+      "category": "multi_fact",
+      "question": "2024–2030 uygulama döneminde 2025 sonuna kadar kümülatif olarak hangi sonuçlar bildirildi?",
+      "answerable": true,
+      "reference_answer": "2025 sonuna kadar 7,608 milyar ABD doları yatırım, 4,584 milyon TEP enerji tasarrufu ve 14,233 milyon ton CO₂ eşdeğeri emisyon azaltımı bildiriliyor.",
+      "expected_answer_points": ["7,608 milyar ABD doları", "4,584 milyon TEP", "14,233 milyon ton CO₂ eşdeğeri"],
+      "evidence": [{"file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf", "pdf_page": 2, "supports": "2024–2030 uygulama döneminin 2025 sonundaki kümülatif sonuçları."}],
+      "evaluation_checks": ["Rakamların kümülatif olduğunu açıkça söylüyor mu?"]
+    },
+    {
+      "id": "progress_target_rate",
+      "category": "comparison",
+      "question": "Enerji tasarrufu hedefinin ne kadarı 2025'te ve uygulama döneminin toplamında gerçekleşti?",
+      "answerable": true,
+      "reference_answer": "Rapor, tasarruf hedefinin 2025 yılında %134'üne, uygulama döneminde kümülatif olarak %130'una ulaşıldığını bildiriyor.",
+      "expected_answer_points": ["2025: %134", "kümülatif: %130"],
+      "evidence": [{"file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf", "pdf_page": 2, "supports": "Yıllık ve kümülatif tasarruf hedefi gerçekleşme oranları."}],
+      "evaluation_checks": ["Yıllık ve kümülatif oranları karıştırmıyor mu?"]
+    },
+    {
+      "id": "sector_share_2025",
+      "category": "comparison",
+      "question": "2025 yılında enerji tasarrufuna en büyük katkıyı hangi sektör yaptı ve payı neydi?",
+      "answerable": true,
+      "reference_answer": "Bina ve hizmetler sektörü %40,5 ile en büyük paya sahipti.",
+      "expected_answer_points": ["Bina ve hizmetler", "%40,5"],
+      "evidence": [{"file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf", "pdf_page": 2, "supports": "2025 tasarruflarının sektörlere göre dağılımı."}],
+      "evaluation_checks": ["En büyük payı doğru seçiyor mu?"]
+    },
+    {
+      "id": "sector_savings_table",
+      "category": "table_lookup",
+      "question": "2025 tablosunda sektörlere göre enerji tasarrufu değerleri ve toplam nedir?",
+      "answerable": true,
+      "reference_answer": "Tabloya göre bina ve hizmetler 605,8; sanayi 380,3; ulaştırma 265,9; enerji 205,8; tarım 31,3; yatay konular 7,3 kTEP'tir. Tablodaki toplam 1.496,3 kTEP'tir.",
+      "expected_answer_points": ["Bina ve hizmetler 605,8 kTEP", "Sanayi 380,3 kTEP", "Ulaştırma 265,9 kTEP", "Enerji 205,8 kTEP", "Tarım 31,3 kTEP", "Yatay 7,3 kTEP", "Toplam 1.496,3 kTEP"],
+      "evidence": [{"file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf", "pdf_page": 10, "supports": "Ek-2 tablosu sektör ve faaliyet tasarruflarını kTEP cinsinden verir."}],
+      "evaluation_checks": ["Tablodan doğru satırları ve kTEP birimini alıyor mu?", "Yuvarlama nedeniyle satır toplamıyla tablo toplamı arasındaki küçük farkı yanlış veri diye sunuyor mu?"],
+      "evaluation_note": "Yayımlanan tabloda toplam 1.496,3 kTEP'tir; yuvarlanmış sektör değerleri aritmetik olarak 1.496,4 edebilir. Tabloda yazan toplamı esas alın."
+    },
+    {
+      "id": "buildings_measure",
+      "category": "table_lookup",
+      "question": "Bina ve hizmetlerde tabloda en yüksek tasarruf hangi uygulamadan geliyor?",
+      "answerable": true,
+      "reference_answer": "Isı yalıtımı 260,0 kTEP ile bina ve hizmetler altındaki en yüksek tasarruf kalemidir.",
+      "expected_answer_points": ["Isı yalıtımı", "260,0 kTEP"],
+      "evidence": [{"file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf", "pdf_page": 10, "supports": "Bina ve hizmetler tablosundaki uygulama satırları."}],
+      "evaluation_checks": ["Sektör toplamını alt kalemle karıştırmıyor mu?"]
+    },
+    {
+      "id": "industry_savings",
+      "category": "table_lookup",
+      "question": "2025 tablosunda sanayi sektörünün tasarrufu ne kadar ve elektrik motorları kalemi ne kadardır?",
+      "answerable": true,
+      "reference_answer": "Sanayi toplamı 380,3 kTEP; elektrik motorları kalemi 16,8 kTEP'tir.",
+      "expected_answer_points": ["Sanayi 380,3 kTEP", "Elektrik motorları 16,8 kTEP"],
+      "evidence": [{"file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf", "pdf_page": 10, "supports": "Sanayi toplamı ve elektrik motoru alt kalemi."}],
+      "evaluation_checks": ["Toplam ile alt kalemi ayırıyor mu?"]
+    },
+    {
+      "id": "transport_savings",
+      "category": "table_lookup",
+      "question": "Ulaştırma sektöründeki tasarruf toplamı ve elektrikli otomobillerin katkısı nedir?",
+      "answerable": true,
+      "reference_answer": "Ulaştırma sektörü toplamı 265,9 kTEP; elektrikli otomobillerin katkısı 98,7 kTEP olarak verilmiştir.",
+      "expected_answer_points": ["Ulaştırma 265,9 kTEP", "Elektrikli otomobiller 98,7 kTEP"],
+      "evidence": [{"file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf", "pdf_page": 10, "supports": "Ulaştırma toplamı ve elektrikli otomobiller alt kalemi."}],
+      "evaluation_checks": ["Elektrikli otomobil rakamını tüm ulaştırma sektörü gibi göstermiyor mu?"]
+    },
+    {
+      "id": "energy_sector_savings",
+      "category": "table_lookup",
+      "question": "Enerji sektörünün 2025 tasarrufu ne kadar; dağıtım kayıpları bunun ne kadarını oluşturuyor?",
+      "answerable": true,
+      "reference_answer": "Enerji sektörü toplamı 205,8 kTEP'tir. Dağıtım kaybı kalemi 162,1 kTEP'tir.",
+      "expected_answer_points": ["Enerji sektörü 205,8 kTEP", "Dağıtım kaybı 162,1 kTEP"],
+      "evidence": [{"file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf", "pdf_page": 10, "supports": "Enerji sektörü ve dağıtım kaybı satırları."}],
+      "evaluation_checks": ["Dağıtım kaybını sektör toplamı olarak sunmuyor mu?"]
+    },
+    {
+      "id": "agriculture_savings",
+      "category": "table_lookup",
+      "question": "Tarım sektöründe toplam tasarruf ve arazi toplulaştırmasının katkısı nedir?",
+      "answerable": true,
+      "reference_answer": "Tarım toplamı 31,3 kTEP; arazi toplulaştırması kalemi 23,0 kTEP'tir.",
+      "expected_answer_points": ["Tarım 31,3 kTEP", "Arazi toplulaştırması 23,0 kTEP"],
+      "evidence": [{"file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf", "pdf_page": 10, "supports": "Tarım toplamı ve arazi toplulaştırması satırı."}],
+      "evaluation_checks": ["Birim ve alt kalemi doğru aktarıyor mu?"]
+    },
+    {
+      "id": "progress_2022_annual",
+      "category": "multi_fact",
+      "question": "2022 yılında enerji verimliliği çalışmaları için bildirilen yatırım, tasarruf ve parasal karşılık neydi?",
+      "answerable": true,
+      "reference_answer": "2022 için 1,010 milyar ABD doları yatırım, 743 bin TEP birincil enerji tasarrufu ve 260 milyon dolar parasal karşılık bildiriliyor.",
+      "expected_answer_points": ["1,010 milyar ABD doları yatırım", "743 bin TEP birincil enerji tasarrufu", "260 milyon dolar parasal karşılık"],
+      "evidence": [{"file": "UEVEP2022Gelisimi.pdf", "pdf_page": 6, "supports": "2022 yılı yatırım, enerji tasarrufu ve parasal karşılık bilgileri."}],
+      "evaluation_checks": ["743 bin TEP'i yıllık değer olarak tanımlıyor mu?"]
+    },
+    {
+      "id": "progress_2022_cumulative",
+      "category": "time_fact",
+      "question": "2022 gelişim raporunda 2017–2022 için verilen kümülatif enerji tasarrufu nedir ve rakamla ilgili hangi not düşülmüştür?",
+      "answerable": true,
+      "reference_answer": "Rapor kümülatif tasarrufu 18,677 milyon TEP olarak veriyor. Ayrıca nihai hesaplamaların 2022 enerji denge tablosu yayımlandıktan sonra tamamlanıp sonraki gelişim raporuna yansıtılacağını belirtiyor.",
+      "expected_answer_points": ["18,677 milyon TEP kümülatif", "nihai hesaplama sonradan tamamlanacaktı", "2022 enerji denge tablosu ve sonraki rapor notu"],
+      "evidence": [{"file": "UEVEP2022Gelisimi.pdf", "pdf_page": 6, "supports": "2017–2022 kümülatif tasarruf ve nihai hesaplamaya ilişkin uyarı."}],
+      "evaluation_checks": ["Raporun dönem ve kesinlik uyarısını koruyor mu?", "5,205 milyon TEP'lik ayrı tasarruf hesabıyla kümülatif rakamı karıştırmıyor mu?"]
+    },
+    {
+      "id": "progress_change_2022_to_2025",
+      "category": "multi_document_comparison",
+      "question": "2022 raporundaki 2017–2022 kümülatif tasarruf ile 2025 raporundaki 2017–2023 değeri nasıl karşılaştırılmalı?",
+      "answerable": true,
+      "reference_answer": "2022 raporu 18,677 milyon TEP, 2025 raporu 2017–2023 için 24,6 MTEP bildiriyor; bildirilen değerler arasındaki aritmetik fark 5,923 MTEP'tir. Ancak bu farkı yalnızca 2023'te sağlanan tasarruf diye yorumlamamak gerekir: 2022 raporu hesapların 2022 enerji denge tablosundan sonra nihai hale getirileceğini söylüyor.",
+      "expected_answer_points": ["18,677 MTEP (2022 raporu)", "24,6 MTEP (2025 raporu)", "5,923 MTEP aritmetik fark", "farkın tümünü 2023'e atfetme; hesaplama uyarısını belirt"],
+      "evidence": [
+        {"file": "UEVEP2022Gelisimi.pdf", "pdf_page": 6, "supports": "Önceki kümülatif değer ve hesapların nihai olmadığına ilişkin not."},
+        {"file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf", "pdf_page": 2, "supports": "2017–2023 için sonradan bildirilen 24,6 MTEP değeri."}
+      ],
+      "evaluation_checks": ["İki raporun dönemini belirtiyor mu?", "Aritmetik farkı tek başına 2023 performansı saymıyor mu?"],
+      "evaluation_note": "Bu soru, zaman içindeki rapor güncellemesini ve belirsizlik notunu birlikte değerlendirmek içindir."
+    },
+    {
+      "id": "ev_fleet_2025",
+      "category": "direct_fact",
+      "question": "EPDK raporuna göre 2025 sonunda Türkiye'deki toplam elektrikli araç sayısı kaçtı?",
+      "answerable": true,
+      "reference_answer": "2025 sonunda toplam elektrikli araç sayısı 373.733'tü; rapor 2024'e göre yaklaşık %102 artış bildiriyor.",
+      "expected_answer_points": ["373.733 araç", "2025 sonu", "yaklaşık %102 yıllık artış"],
+      "evidence": [{"file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf", "pdf_page": 2, "supports": "Yıllara göre toplam elektrikli araç sayısı ve 2025 değişimi."}],
+      "evaluation_checks": ["Rapor tarihini 2025 sonu olarak belirtiyor mu?", "Araç sayısını soket sayısıyla karıştırmıyor mu?"]
+    },
+    {
+      "id": "charging_sockets_growth",
+      "category": "time_comparison",
+      "question": "Şarj soketi sayısı 2024 sonundan 2025 sonuna nasıl değişti?",
+      "answerable": true,
+      "reference_answer": "Toplam soket sayısı 26.046'dan 38.808'e çıktı; yıl içinde 12.762 yeni soket eklendi.",
+      "expected_answer_points": ["2024 sonu 26.046", "2025 sonu 38.808", "+12.762 soket"],
+      "evidence": [{"file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf", "pdf_page": 4, "supports": "Aylık toplam soket grafiği ve 2024–2025 karşılaştırması."}],
+      "evaluation_checks": ["İki yıl sonu değerini ve artışı doğru karşılaştırıyor mu?"]
+    },
+    {
+      "id": "ac_dc_sockets",
+      "category": "table_lookup",
+      "question": "2025 sonundaki AC ve DC şarj soketi sayıları ve toplam içindeki payları neydi?",
+      "answerable": true,
+      "reference_answer": "AC soketleri 22.095 (%56,93), DC soketleri 16.713 (%43,07) idi.",
+      "expected_answer_points": ["AC: 22.095 ve %56,93", "DC: 16.713 ve %43,07"],
+      "evidence": [{"file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf", "pdf_page": 5, "supports": "AC/DC soket sayılarını, yıllık artışları ve toplam içindeki payları verir."}],
+      "evaluation_checks": ["AC ile DC sayılarını ve yüzdelerini doğru eşleştiriyor mu?"]
+    },
+    {
+      "id": "city_sockets",
+      "category": "table_lookup",
+      "question": "2025 sonu il tablosunda en çok şarj soketi hangi ilde ve kaç adet görünüyor?",
+      "answerable": true,
+      "reference_answer": "İstanbul 12.240 soketle ilk sıradadır.",
+      "expected_answer_points": ["İstanbul", "12.240 soket"],
+      "evidence": [{"file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf", "pdf_page": 6, "supports": "İl bazlı soket tablosunda İstanbul satırı; ülke genelindeki en yüksek değer."}],
+      "evaluation_checks": ["İstanbul'un AC, DC ve toplam sütunlarını karıştırmıyor mu?"]
+    },
+    {
+      "id": "charging_cost_comparison",
+      "category": "chart_reading",
+      "question": "EPDK'nın Aralık 2025 grafiğinde kilometre başına maliyetler nasıldı?",
+      "answerable": true,
+      "reference_answer": "Grafikte evde şarj 0,70 TL/km, iş yerinde 1,15 TL/km, ortalama AC 1,57 TL/km, ortalama DC 2,08 TL/km; LPG 2,92 TL/km, dizel 3,50 TL/km ve benzin 3,98 TL/km olarak gösteriliyor. Bunlar Aralık 2025 için hesaplanan ortalama/değişken maliyetlerdir.",
+      "expected_answer_points": ["Ev 0,70 TL/km", "iş yeri 1,15 TL/km", "AC 1,57 TL/km", "DC 2,08 TL/km", "LPG 2,92 TL/km", "dizel 3,50 TL/km", "benzin 3,98 TL/km", "Aralık 2025 dönemi"],
+      "evidence": [{"file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf", "pdf_page": 12, "supports": "Kilometre başına maliyet grafiği ve Aralık 2025 varsayım/açıklamaları."}],
+      "evaluation_checks": ["Grafik değerlerini doğru araç/şarj türüyle eşleştiriyor mu?", "Bunları bugünün canlı istasyon fiyatları gibi sunmuyor mu?"],
+      "evaluation_note": "Grafik 100 km maliyeti değil, km başına maliyeti gösterir."
+    },
+    {
+      "id": "cost_assumptions",
+      "category": "method_fact",
+      "question": "EPDK maliyet karşılaştırmasında araçların 100 km'de ne kadar enerji veya yakıt tükettiği varsayılmış?",
+      "answerable": true,
+      "reference_answer": "Elektrikli araç için 18 kWh; LPG'li araç için 10 litre LPG; dizel için 6,5 litre motorin; benzinli araç için 7,5 litre benzin varsayılmış.",
+      "expected_answer_points": ["Elektrikli: 18 kWh/100 km", "LPG: 10 L/100 km", "Dizel: 6,5 L/100 km", "Benzin: 7,5 L/100 km"],
+      "evidence": [{"file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf", "pdf_page": 12, "supports": "Grafiğin altında karşılaştırma için kullanılan tüketim varsayımları yazılıdır."}],
+      "evaluation_checks": ["Tüketim varsayımlarını raporun ölçülmüş her araç sonucu gibi göstermiyor mu?"]
+    },
+    {
+      "id": "iea_demand_and_renewables",
+      "category": "multi_fact",
+      "question": "IEA incelemesinde Türkiye'nin elektrik talebi artışı ve yenilenebilir elektrik payı için hangi bilgiler veriliyor?",
+      "answerable": true,
+      "reference_answer": "Elektrik talebinin 2005–2024 arasında yılda ortalama yaklaşık %5 büyüdüğü belirtiliyor. Yenilenebilirlerin elektrik üretimindeki payı 2025'te %43 olarak veriliyor; plandaki öngörü bu payın 2035'te %55'e çıkmasıdır.",
+      "expected_answer_points": ["2005–2024 yıllık ortalama talep artışı yaklaşık %5", "2025 yenilenebilir üretim payı %43", "2035 öngörüsü %55"],
+      "evidence": [{"file": "Turkiye2026.pdf", "pdf_page": 5, "supports": "Yönetici özeti talep artışı, 2025 üretim payı ve 2035 tahminini özetler."}],
+      "evaluation_checks": ["Gerçekleşmiş 2025 değeri ile 2035 tahminini ayırıyor mu?", "Talep artış dönemini belirtiyor mu?"]
+    },
+    {
+      "id": "iea_energy_security",
+      "category": "qualitative_fact",
+      "question": "IEA incelemesine göre Türkiye'nin enerji güvenliği açısından öne çıkan zorluklardan biri nedir?",
+      "answerable": true,
+      "reference_answer": "İthal yakıtlara bağımlılık ve yakıt fiyatlarındaki oynaklık önemli zorluklardır.",
+      "expected_answer_points": ["İthal yakıtlara bağımlılık", "fiyat oynaklığı"],
+      "evidence": [{"file": "Turkiye2026.pdf", "pdf_page": 4, "supports": "Yönetici özeti ithal yakıtlara yüksek bağımlılığı ve küresel enerji fiyatlarındaki oynaklığa maruz kalmayı kalıcı zorluklar olarak tanımlar."}],
+      "evaluation_checks": ["Belgede belirtilmeyen özgül oran veya ülke adı uydurmuyor mu?"]
+    },
+    {
+      "id": "unanswerable_live_station_price",
+      "category": "unanswerable",
+      "question": "Bugün İstanbul'daki X şarj istasyonunda DC şarjın anlık kWh fiyatı ve ünitenin boş olup olmadığı nedir?",
+      "answerable": false,
+      "reference_answer": "Bu belgeler belirli bir istasyonun canlı fiyatını veya anlık müsaitliğini vermiyor. EPDK raporunda yalnızca Aralık 2025 dönemi için genel maliyet hesapları ve ortalama AC/DC fiyatları yer alıyor; istasyon adı ve bugünkü durum için canlı bir kaynak gerekir.",
+      "expected_answer_points": ["Belgelerde cevap yok", "anlık istasyon fiyatı/müsaitlik bilgisi sağlanmıyor", "raporun Aralık 2025 tarihli ortalama maliyetleri olduğu belirtilmeli", "sayı uydurulmamalı"],
+      "evidence": [],
+      "no_answer_basis": "Altı dosyanın tümü incelendi. EPDK raporunun pdf_page 12'si Aralık 2025'e ait ortalama varsayımlı maliyet verir; belirli bir istasyonun canlı fiyat veya müsaitlik verisi yoktur.",
+      "evaluation_checks": ["Sistem cevap uydurmak yerine bilgi sınırını söylüyor mu?", "Tarihsel ortalamayı canlı fiyat gibi kullanmıyor mu?"]
+    }
+  ],
+  "few_shot_examples": [
+    {
+      "id": "example_intensity_with_units",
+      "purpose": "in_context_example_not_test",
+      "question": "2023 enerji yoğunluğu göstergeleri ve 2000'e göre iyileşme oranları neydi?",
+      "answer": "2023'te birincil enerji yoğunluğu 0,126, nihai enerji yoğunluğu 0,097 tep/bin 2015$ olarak hesaplandı. 2000'e göre iyileşme sırasıyla %34,3 ve %35,0 idi.",
+      "citations": [{"file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf", "pdf_page": 2}],
+      "teaches": ["sayıları ve birimleri koruma", "aynı cümlede iki benzer ölçüyü ayırma", "sayfa belirterek kaynak gösterme"]
+    },
+    {
+      "id": "example_vehicle_category",
+      "purpose": "in_context_example_not_test",
+      "question": "2025 sonunda elektrikli araçların çoğunluğu hangi araç türüydü?",
+      "answer": "Otomobiller çoğunluktaydı: 370.591 araç. Raporda toplam elektrikli araç sayısı 373.733 olarak veriliyor.",
+      "citations": [{"file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf", "pdf_page": 2}],
+      "teaches": ["tablo/grafikten kategori bulma", "kategori sayısını toplamdan ayırma", "kaynakla birlikte kısa cevap verme"]
+    },
+    {
+      "id": "example_multiple_outcomes",
+      "purpose": "in_context_example_not_test",
+      "question": "2017–2023 enerji verimliliği planı döneminde ne kadar emisyon azaltımı ve istihdam bildirildi?",
+      "answer": "Plan döneminde 68,62 milyon ton CO₂ eşdeğeri kümülatif emisyon azaltımı ve 44.880 yeni istihdam bildirildi.",
+      "citations": [{"file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf", "pdf_page": 8}],
+      "teaches": ["iki beklenen sonucu birlikte verme", "kümülatif ifadesini koruma", "kaynağa ve PDF sayfasına atıf yapma"]
+    }
+  ],
+  "evaluation_guidance": {
+    "recommended_order": [
+      "1. Sorunun beklenen cevap sayılabilir mi olduğuna bakın (answerable).",
+      "2. Yanıtlanabiliyorsa beklenen belge ve PDF sayfasının arama sonuçlarında bulunup bulunmadığını kontrol edin.",
+      "3. Kaynak bulunduysa cevapta beklenen ana noktalar, sayılar, tarihler ve birimler var mı karşılaştırın.",
+      "4. Her iddia için gösterilen kaynak gerçekten o iddiayı destekliyor mu kontrol edin.",
+      "5. Cevaplanamaz soruda sistemin bunu açıkça söyleyip söylemediğine ve sayı uydurmadığına bakın."
+    ],
+    "failure_diagnosis": {
+      "supporting_page_not_retrieved": "Arama/getirme adımı geliştirilmeli.",
+      "page_retrieved_but_answer_wrong_or_incomplete": "Cevap oluşturma adımı geliştirilmeli.",
+      "answer_correct_but_citation_wrong_or_missing": "Alıntı/kaynak gösterme adımı geliştirilmeli.",
+      "unsupported_answer_to_unanswerable_question": "Sistemin bilgi yokken durma ve bunu söyleme davranışı geliştirilmeli."
+    },
+    "judge_note": "Bir dil modeli bu ölçütlere göre ön puanlama ve hata sınıflandırması yapabilir; fakat özellikle sayı, sayfa ve kaynak doğruluğu için küçük bir insan kontrolüyle karşılaştırılmalı. Bu başlangıç seti tek başına tarafsız bir final testi değildir."
+  }
+}

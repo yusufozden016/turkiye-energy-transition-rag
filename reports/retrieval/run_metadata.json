@@ -1,0 +1,16 @@
+{
+  "reranker_model": "BAAI/bge-reranker-v2-m3",
+  "dense_weight": 0.6,
+  "bm25_weight": 0.4,
+  "rrf_constant": 60,
+  "hybrid_candidate_count": 20,
+  "reranking_candidate_set_fixed": true,
+  "saved_files": [
+    "reports/retrieval/hybrid_page_report.csv",
+    "reports/retrieval/hybrid_page_report.json",
+    "reports/retrieval/single_question_comparison.csv",
+    "reports/retrieval/single_question_comparison.json",
+    "data/processed/document_embeddings.npy",
+    "data/processed/chunks.json"
+  ]
+}

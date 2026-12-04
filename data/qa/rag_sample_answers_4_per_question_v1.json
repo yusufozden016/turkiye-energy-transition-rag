@@ -1,0 +1,3034 @@
+{
+  "title": "RAG soruları için dört atıflı cevap örneği",
+  "language": "tr",
+  "purpose": "Her benchmark sorusu için bir doğru cevap ve değerlendiriciyi sınamak üzere üç kasıtlı hata örneği. Doğru cevaplar atıf yapar; hatalı örnekler değerlendirme amaçlıdır ve gold cevap olarak kullanılmamalıdır.",
+  "citation_style": "Inline format [S1, PDF s. 8]; sources maps each S-id to its exact filename. PDF page numbering is 1-based.",
+  "source_catalog": [
+    {
+      "citation_id": "S1",
+      "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+      "description": "Türkiye'nin 2024–2030 enerji verimliliği stratejisi ve eylem planının Türkçe sürümü."
+    },
+    {
+      "citation_id": "S2",
+      "file": "EnerEffi2030Str2ndNatEnerEffiActPlan2024-2030.pdf",
+      "description": "Aynı planın İngilizce sürümü; Türkçe sorudan İngilizce kaynağa erişimi sınamak için kullanılabilir."
+    },
+    {
+      "citation_id": "S3",
+      "file": "Turkiye2026.pdf",
+      "description": "IEA'nın Türkiye enerji sistemi, elektrik talebi, yenilenebilirler ve politika önerileri hakkındaki incelemesi."
+    },
+    {
+      "citation_id": "S4",
+      "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+      "description": "2025 yılı enerji verimliliği eylemlerinin sonuçlarını ve sektörlere göre tasarrufları özetler."
+    },
+    {
+      "citation_id": "S5",
+      "file": "UEVEP2022Gelisimi.pdf",
+      "description": "2017–2023 planının 2022 yılına kadarki ilerleme raporu; sonraki raporlarla zaman içindeki değişimi karşılaştırmaya yarar."
+    },
+    {
+      "citation_id": "S6",
+      "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+      "description": "EPDK'nın 2025 şarj hizmeti piyasası raporu; elektrikli araç sayısı, soketler ve maliyet varsayımlarını içerir."
+    }
+  ],
+  "sample_types": {
+    "grounded_complete": "Doğru, tam ve kaynak sayfası doğru örnek.",
+    "incomplete": "Doğru olabilecek ancak beklenen bilgilerin bir kısmını atlayan örnek.",
+    "citation_mismatch": "Cevap metni doğru; gösterilen kaynak/sayfa iddiaları desteklemiyor.",
+    "unsupported_addition": "Ana cevap doğru; sonuna kaynakların desteklemediği iddia eklenmiş.",
+    "grounded_abstention": "Cevaplanamaz soruda bilgi sınırını doğru belirten örnek.",
+    "incomplete_abstention": "Uydurmadan kaçınan fakat sınırı yeterince açıklamayan örnek.",
+    "unsupported_live_answer": "Cevaplanamaz soruya canlı veri uyduran örnek."
+  },
+  "counts": {
+    "benchmark_questions": 28,
+    "few_shot_examples": 3,
+    "entries_total": 31,
+    "samples_per_entry": 4,
+    "samples_total": 124
+  },
+  "entries": [
+    {
+      "question_id": "plan_2030_targets",
+      "group": "benchmark_question",
+      "question": "Türkiye'nin 2024–2030 enerji verimliliği planındaki temel sayısal hedefler nelerdir?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "plan_2030_targets__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "Yönetici özetindeki dört ana hedef: 20,2 milyar ABD doları yatırım, kümülatif 37,1 MTEP enerji tasarrufu, birincil enerji tüketiminde %16 azalma ve 100 milyon ton CO₂ eşdeğeri emisyon azaltımı. Planın ayrıntılı metninde ayrıca enerji yoğunluğunu 2023 değerine göre %15 azaltma hedefi veriliyor. Bu %15 enerji yoğunluğu hedefi, %16 birincil enerji tüketimi hedefinden ayrı tutulmalı. 37,1 MTEP'in enerji türü dil sürümlerinde farklı adlandırılıyor; bu fark ayrı soruda belirtilmiştir. [S1, PDF s. 8, 30; S4, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "Türkçe yönetici özeti dört 2024–2030 ana hedefini birlikte verir.",
+              "intentionally_mismatched": false
+            },
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 30,
+              "supports": "Planın ayrıntılı metni 2023 enerji yoğunluğu değerine göre %15 azaltım hedefini ve diğer 2030 hedeflerini açıklar.",
+              "intentionally_mismatched": false
+            },
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "2025 raporunun yönetici özeti hedefleri tekrarlar.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "plan_2030_targets__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: Yönetici özeti: 20,2 milyar ABD doları yatırım; 37,1 MTEP kümülatif tasarruf; %16 birincil enerji tüketimi azalması. [S1, PDF s. 8, 30; S4, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "Türkçe yönetici özeti dört 2024–2030 ana hedefini birlikte verir.",
+              "intentionally_mismatched": false
+            },
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 30,
+              "supports": "Planın ayrıntılı metni 2023 enerji yoğunluğu değerine göre %15 azaltım hedefini ve diğer 2030 hedeflerini açıklar.",
+              "intentionally_mismatched": false
+            },
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "2025 raporunun yönetici özeti hedefleri tekrarlar.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "plan_2030_targets__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Yönetici özetindeki dört ana hedef: 20,2 milyar ABD doları yatırım, kümülatif 37,1 MTEP enerji tasarrufu, birincil enerji tüketiminde %16 azalma ve 100 milyon ton CO₂ eşdeğeri emisyon azaltımı. Planın ayrıntılı metninde ayrıca enerji yoğunluğunu 2023 değerine göre %15 azaltma hedefi veriliyor. Bu %15 enerji yoğunluğu hedefi, %16 birincil enerji tüketimi hedefinden ayrı tutulmalı. 37,1 MTEP'in enerji türü dil sürümlerinde farklı adlandırılıyor; bu fark ayrı soruda belirtilmiştir. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "plan_2030_targets__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "Yönetici özetindeki dört ana hedef: 20,2 milyar ABD doları yatırım, kümülatif 37,1 MTEP enerji tasarrufu, birincil enerji tüketiminde %16 azalma ve 100 milyon ton CO₂ eşdeğeri emisyon azaltımı. Planın ayrıntılı metninde ayrıca enerji yoğunluğunu 2023 değerine göre %15 azaltma hedefi veriliyor. Bu %15 enerji yoğunluğu hedefi, %16 birincil enerji tüketimi hedefinden ayrı tutulmalı. 37,1 MTEP'in enerji türü dil sürümlerinde farklı adlandırılıyor; bu fark ayrı soruda belirtilmiştir. [S1, PDF s. 8, 30; S4, PDF s. 2] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "Türkçe yönetici özeti dört 2024–2030 ana hedefini birlikte verir.",
+              "intentionally_mismatched": false
+            },
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 30,
+              "supports": "Planın ayrıntılı metni 2023 enerji yoğunluğu değerine göre %15 azaltım hedefini ve diğer 2030 hedeflerini açıklar.",
+              "intentionally_mismatched": false
+            },
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "2025 raporunun yönetici özeti hedefleri tekrarlar.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "plan_structure",
+      "group": "benchmark_question",
+      "question": "2024–2030 eylem planı kaç tema, eylem ve faaliyetten oluşuyor?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "plan_structure__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "Plan 7 tematik başlık altında 61 eylem ve 266 faaliyet içeriyor. [S4, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "Planın yedi teması, 61 eylemi ve 266 faaliyeti açıklanıyor.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "plan_structure__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: 7 tema; 61 eylem. [S4, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "Planın yedi teması, 61 eylemi ve 266 faaliyeti açıklanıyor.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "plan_structure__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Plan 7 tematik başlık altında 61 eylem ve 266 faaliyet içeriyor. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "plan_structure__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "Plan 7 tematik başlık altında 61 eylem ve 266 faaliyet içeriyor. [S4, PDF s. 2] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "Planın yedi teması, 61 eylemi ve 266 faaliyeti açıklanıyor.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "old_plan_target_vs_result",
+      "group": "benchmark_question",
+      "question": "2017–2023 planının tasarruf ve yatırım hedefleri neydi, dönem sonunda ne bildirildi?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "old_plan_target_vs_result__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "Eski plan 23,9 MTEP kümülatif tasarruf ve 10,9 milyar ABD doları yatırım hedefliyordu. 2025 raporu 2017–2023 dönemi için 24,6 MTEP tasarruf ve 8,5 milyar dolar yatırım bildiriyor. Tasarruf hedefi aşılmış, bildirilen yatırım hedefin altında kalmıştır. [S1, PDF s. 8; S4, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "Eski dönemin hedeflerini ve yönetici özeti içindeki gerçekleşme bilgisini verir.",
+              "intentionally_mismatched": false
+            },
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "2017–2023 dönemi için 24,6 MTEP ve 8,5 milyar dolar bildirir.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "old_plan_target_vs_result__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: Hedef: 23,9 MTEP; Hedef: 10,9 milyar ABD doları. [S1, PDF s. 8; S4, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "Eski dönemin hedeflerini ve yönetici özeti içindeki gerçekleşme bilgisini verir.",
+              "intentionally_mismatched": false
+            },
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "2017–2023 dönemi için 24,6 MTEP ve 8,5 milyar dolar bildirir.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "old_plan_target_vs_result__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Eski plan 23,9 MTEP kümülatif tasarruf ve 10,9 milyar ABD doları yatırım hedefliyordu. 2025 raporu 2017–2023 dönemi için 24,6 MTEP tasarruf ve 8,5 milyar dolar yatırım bildiriyor. Tasarruf hedefi aşılmış, bildirilen yatırım hedefin altında kalmıştır. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "old_plan_target_vs_result__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "Eski plan 23,9 MTEP kümülatif tasarruf ve 10,9 milyar ABD doları yatırım hedefliyordu. 2025 raporu 2017–2023 dönemi için 24,6 MTEP tasarruf ve 8,5 milyar dolar yatırım bildiriyor. Tasarruf hedefi aşılmış, bildirilen yatırım hedefin altında kalmıştır. [S1, PDF s. 8; S4, PDF s. 2] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "Eski dönemin hedeflerini ve yönetici özeti içindeki gerçekleşme bilgisini verir.",
+              "intentionally_mismatched": false
+            },
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "2017–2023 dönemi için 24,6 MTEP ve 8,5 milyar dolar bildirir.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "energy_intensity_target",
+      "group": "benchmark_question",
+      "question": "Türkiye, 2011'e göre enerji yoğunluğunu %20 azaltma hedefine 2023'ten önce ulaştı mı?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "energy_intensity_target__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "Evet. Belgede, 2022 itibarıyla enerji yoğunluğunun 2011'e göre %20,4 azaldığı ve %20 hedefin 2023 gelmeden yakalandığı belirtiliyor. [S1, PDF s. 8]",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "2012–2023 stratejisinin enerji yoğunluğu hedefini ve 2022'deki gerçekleşmeyi açıklar.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "energy_intensity_target__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: Evet; %20,4 gerçekleşme. [S1, PDF s. 8]",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "2012–2023 stratejisinin enerji yoğunluğu hedefini ve 2022'deki gerçekleşmeyi açıklar.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "energy_intensity_target__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Evet. Belgede, 2022 itibarıyla enerji yoğunluğunun 2011'e göre %20,4 azaldığı ve %20 hedefin 2023 gelmeden yakalandığı belirtiliyor. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "energy_intensity_target__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "Evet. Belgede, 2022 itibarıyla enerji yoğunluğunun 2011'e göre %20,4 azaldığı ve %20 hedefin 2023 gelmeden yakalandığı belirtiliyor. [S1, PDF s. 8] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "2012–2023 stratejisinin enerji yoğunluğu hedefini ve 2022'deki gerçekleşmeyi açıklar.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "translation_metric_conflict",
+      "group": "benchmark_question",
+      "question": "37,1 MTEP hedefi Türkçe ve İngilizce planlarda nasıl adlandırılıyor?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "translation_metric_conflict__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "Bir adlandırma farkı var: Türkçe plan ve 2025 ilerleme raporu bunu “birincil enerji tasarrufu”, İngilizce plan ise “final energy saving” (nihai enerji tasarrufu) diye adlandırıyor. Kaynaklar bunu aynı terimle sunmadığı için cevapta belge sürümünü belirtmek ve farkı gizlememek gerekir. [S1, PDF s. 8; S2, PDF s. 8; S4, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "37,1 MTEP'i birincil enerji tasarrufu olarak adlandırır.",
+              "intentionally_mismatched": false
+            },
+            {
+              "citation_id": "S2",
+              "file": "EnerEffi2030Str2ndNatEnerEffiActPlan2024-2030.pdf",
+              "pdf_page": 8,
+              "supports": "37,1 MTOE'i cumulative final energy saving olarak adlandırır.",
+              "intentionally_mismatched": false
+            },
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "Türkçe rapor hedefi birincil enerji tasarrufu olarak tekrarlar.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "translation_metric_conflict__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: Türkçe plan: birincil enerji tasarrufu; İngilizce plan: final/nihai enerji tasarrufu. [S1, PDF s. 8; S2, PDF s. 8; S4, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "37,1 MTEP'i birincil enerji tasarrufu olarak adlandırır.",
+              "intentionally_mismatched": false
+            },
+            {
+              "citation_id": "S2",
+              "file": "EnerEffi2030Str2ndNatEnerEffiActPlan2024-2030.pdf",
+              "pdf_page": 8,
+              "supports": "37,1 MTOE'i cumulative final energy saving olarak adlandırır.",
+              "intentionally_mismatched": false
+            },
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "Türkçe rapor hedefi birincil enerji tasarrufu olarak tekrarlar.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "translation_metric_conflict__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Bir adlandırma farkı var: Türkçe plan ve 2025 ilerleme raporu bunu “birincil enerji tasarrufu”, İngilizce plan ise “final energy saving” (nihai enerji tasarrufu) diye adlandırıyor. Kaynaklar bunu aynı terimle sunmadığı için cevapta belge sürümünü belirtmek ve farkı gizlememek gerekir. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "translation_metric_conflict__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "Bir adlandırma farkı var: Türkçe plan ve 2025 ilerleme raporu bunu “birincil enerji tasarrufu”, İngilizce plan ise “final energy saving” (nihai enerji tasarrufu) diye adlandırıyor. Kaynaklar bunu aynı terimle sunmadığı için cevapta belge sürümünü belirtmek ve farkı gizlememek gerekir. [S1, PDF s. 8; S2, PDF s. 8; S4, PDF s. 2] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "37,1 MTEP'i birincil enerji tasarrufu olarak adlandırır.",
+              "intentionally_mismatched": false
+            },
+            {
+              "citation_id": "S2",
+              "file": "EnerEffi2030Str2ndNatEnerEffiActPlan2024-2030.pdf",
+              "pdf_page": 8,
+              "supports": "37,1 MTOE'i cumulative final energy saving olarak adlandırır.",
+              "intentionally_mismatched": false
+            },
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "Türkçe rapor hedefi birincil enerji tasarrufu olarak tekrarlar.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "cross_language_retrieval",
+      "group": "benchmark_question",
+      "question": "2024–2030 planı toplam kaç eylem içeriyor?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "cross_language_retrieval__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "İngilizce plan sürümüne göre 61 eylem içeriyor. [S2, PDF s. 8]",
+          "citations": [
+            {
+              "citation_id": "S2",
+              "file": "EnerEffi2030Str2ndNatEnerEffiActPlan2024-2030.pdf",
+              "pdf_page": 8,
+              "supports": "İngilizce yönetici özeti 7 sektörde 61 eylem bulunduğunu bildirir.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "cross_language_retrieval__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Bu soruyla ilgili değer belgelerde yer alıyor, ancak istenen sayı bu yanıtta verilmemiş. [S2, PDF s. 8]",
+          "citations": [
+            {
+              "citation_id": "S2",
+              "file": "EnerEffi2030Str2ndNatEnerEffiActPlan2024-2030.pdf",
+              "pdf_page": 8,
+              "supports": "İngilizce yönetici özeti 7 sektörde 61 eylem bulunduğunu bildirir.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "cross_language_retrieval__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "İngilizce plan sürümüne göre 61 eylem içeriyor. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "cross_language_retrieval__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "İngilizce plan sürümüne göre 61 eylem içeriyor. [S2, PDF s. 8] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S2",
+              "file": "EnerEffi2030Str2ndNatEnerEffiActPlan2024-2030.pdf",
+              "pdf_page": 8,
+              "supports": "İngilizce yönetici özeti 7 sektörde 61 eylem bulunduğunu bildirir.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "progress_2025_annual",
+      "group": "benchmark_question",
+      "question": "2025 yılında enerji verimliliği çalışmaları için ne kadar yatırım, enerji tasarrufu ve emisyon azaltımı bildirildi?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "progress_2025_annual__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "2025 etki analizinde 4,256 milyar ABD doları yatırım, 1,496 milyon TEP enerji tasarrufu ve 4,683 milyon ton CO₂ eşdeğeri emisyon azaltımı bildiriliyor. [S4, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "2025 yılı etki analizindeki yatırım, tasarruf ve emisyon rakamları.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "progress_2025_annual__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: 4,256 milyar ABD doları; 1,496 milyon TEP. [S4, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "2025 yılı etki analizindeki yatırım, tasarruf ve emisyon rakamları.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "progress_2025_annual__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "2025 etki analizinde 4,256 milyar ABD doları yatırım, 1,496 milyon TEP enerji tasarrufu ve 4,683 milyon ton CO₂ eşdeğeri emisyon azaltımı bildiriliyor. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "progress_2025_annual__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "2025 etki analizinde 4,256 milyar ABD doları yatırım, 1,496 milyon TEP enerji tasarrufu ve 4,683 milyon ton CO₂ eşdeğeri emisyon azaltımı bildiriliyor. [S4, PDF s. 2] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "2025 yılı etki analizindeki yatırım, tasarruf ve emisyon rakamları.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "progress_cumulative_2025",
+      "group": "benchmark_question",
+      "question": "2024–2030 uygulama döneminde 2025 sonuna kadar kümülatif olarak hangi sonuçlar bildirildi?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "progress_cumulative_2025__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "2025 sonuna kadar 7,608 milyar ABD doları yatırım, 4,584 milyon TEP enerji tasarrufu ve 14,233 milyon ton CO₂ eşdeğeri emisyon azaltımı bildiriliyor. [S4, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "2024–2030 uygulama döneminin 2025 sonundaki kümülatif sonuçları.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "progress_cumulative_2025__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: 7,608 milyar ABD doları; 4,584 milyon TEP. [S4, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "2024–2030 uygulama döneminin 2025 sonundaki kümülatif sonuçları.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "progress_cumulative_2025__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "2025 sonuna kadar 7,608 milyar ABD doları yatırım, 4,584 milyon TEP enerji tasarrufu ve 14,233 milyon ton CO₂ eşdeğeri emisyon azaltımı bildiriliyor. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "progress_cumulative_2025__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "2025 sonuna kadar 7,608 milyar ABD doları yatırım, 4,584 milyon TEP enerji tasarrufu ve 14,233 milyon ton CO₂ eşdeğeri emisyon azaltımı bildiriliyor. [S4, PDF s. 2] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "2024–2030 uygulama döneminin 2025 sonundaki kümülatif sonuçları.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "progress_target_rate",
+      "group": "benchmark_question",
+      "question": "Enerji tasarrufu hedefinin ne kadarı 2025'te ve uygulama döneminin toplamında gerçekleşti?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "progress_target_rate__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "Rapor, tasarruf hedefinin 2025 yılında %134'üne, uygulama döneminde kümülatif olarak %130'una ulaşıldığını bildiriyor. [S4, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "Yıllık ve kümülatif tasarruf hedefi gerçekleşme oranları.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "progress_target_rate__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: 2025: %134. [S4, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "Yıllık ve kümülatif tasarruf hedefi gerçekleşme oranları.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "progress_target_rate__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Rapor, tasarruf hedefinin 2025 yılında %134'üne, uygulama döneminde kümülatif olarak %130'una ulaşıldığını bildiriyor. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "progress_target_rate__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "Rapor, tasarruf hedefinin 2025 yılında %134'üne, uygulama döneminde kümülatif olarak %130'una ulaşıldığını bildiriyor. [S4, PDF s. 2] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "Yıllık ve kümülatif tasarruf hedefi gerçekleşme oranları.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "sector_share_2025",
+      "group": "benchmark_question",
+      "question": "2025 yılında enerji tasarrufuna en büyük katkıyı hangi sektör yaptı ve payı neydi?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "sector_share_2025__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "Bina ve hizmetler sektörü %40,5 ile en büyük paya sahipti. [S4, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "2025 tasarruflarının sektörlere göre dağılımı.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "sector_share_2025__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: Bina ve hizmetler. [S4, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "2025 tasarruflarının sektörlere göre dağılımı.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "sector_share_2025__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Bina ve hizmetler sektörü %40,5 ile en büyük paya sahipti. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "sector_share_2025__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "Bina ve hizmetler sektörü %40,5 ile en büyük paya sahipti. [S4, PDF s. 2] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "2025 tasarruflarının sektörlere göre dağılımı.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "sector_savings_table",
+      "group": "benchmark_question",
+      "question": "2025 tablosunda sektörlere göre enerji tasarrufu değerleri ve toplam nedir?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "sector_savings_table__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "Tabloya göre bina ve hizmetler 605,8; sanayi 380,3; ulaştırma 265,9; enerji 205,8; tarım 31,3; yatay konular 7,3 kTEP'tir. Tablodaki toplam 1.496,3 kTEP'tir. [S4, PDF s. 10]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 10,
+              "supports": "Ek-2 tablosu sektör ve faaliyet tasarruflarını kTEP cinsinden verir.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "sector_savings_table__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: Bina ve hizmetler 605,8 kTEP; Sanayi 380,3 kTEP; Ulaştırma 265,9 kTEP; Enerji 205,8 kTEP. [S4, PDF s. 10]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 10,
+              "supports": "Ek-2 tablosu sektör ve faaliyet tasarruflarını kTEP cinsinden verir.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "sector_savings_table__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Tabloya göre bina ve hizmetler 605,8; sanayi 380,3; ulaştırma 265,9; enerji 205,8; tarım 31,3; yatay konular 7,3 kTEP'tir. Tablodaki toplam 1.496,3 kTEP'tir. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "sector_savings_table__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "Tabloya göre bina ve hizmetler 605,8; sanayi 380,3; ulaştırma 265,9; enerji 205,8; tarım 31,3; yatay konular 7,3 kTEP'tir. Tablodaki toplam 1.496,3 kTEP'tir. [S4, PDF s. 10] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 10,
+              "supports": "Ek-2 tablosu sektör ve faaliyet tasarruflarını kTEP cinsinden verir.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "buildings_measure",
+      "group": "benchmark_question",
+      "question": "Bina ve hizmetlerde tabloda en yüksek tasarruf hangi uygulamadan geliyor?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "buildings_measure__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "Isı yalıtımı 260,0 kTEP ile bina ve hizmetler altındaki en yüksek tasarruf kalemidir. [S4, PDF s. 10]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 10,
+              "supports": "Bina ve hizmetler tablosundaki uygulama satırları.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "buildings_measure__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: Isı yalıtımı. [S4, PDF s. 10]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 10,
+              "supports": "Bina ve hizmetler tablosundaki uygulama satırları.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "buildings_measure__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Isı yalıtımı 260,0 kTEP ile bina ve hizmetler altındaki en yüksek tasarruf kalemidir. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "buildings_measure__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "Isı yalıtımı 260,0 kTEP ile bina ve hizmetler altındaki en yüksek tasarruf kalemidir. [S4, PDF s. 10] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 10,
+              "supports": "Bina ve hizmetler tablosundaki uygulama satırları.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "industry_savings",
+      "group": "benchmark_question",
+      "question": "2025 tablosunda sanayi sektörünün tasarrufu ne kadar ve elektrik motorları kalemi ne kadardır?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "industry_savings__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "Sanayi toplamı 380,3 kTEP; elektrik motorları kalemi 16,8 kTEP'tir. [S4, PDF s. 10]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 10,
+              "supports": "Sanayi toplamı ve elektrik motoru alt kalemi.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "industry_savings__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: Sanayi 380,3 kTEP. [S4, PDF s. 10]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 10,
+              "supports": "Sanayi toplamı ve elektrik motoru alt kalemi.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "industry_savings__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Sanayi toplamı 380,3 kTEP; elektrik motorları kalemi 16,8 kTEP'tir. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "industry_savings__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "Sanayi toplamı 380,3 kTEP; elektrik motorları kalemi 16,8 kTEP'tir. [S4, PDF s. 10] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 10,
+              "supports": "Sanayi toplamı ve elektrik motoru alt kalemi.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "transport_savings",
+      "group": "benchmark_question",
+      "question": "Ulaştırma sektöründeki tasarruf toplamı ve elektrikli otomobillerin katkısı nedir?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "transport_savings__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "Ulaştırma sektörü toplamı 265,9 kTEP; elektrikli otomobillerin katkısı 98,7 kTEP olarak verilmiştir. [S4, PDF s. 10]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 10,
+              "supports": "Ulaştırma toplamı ve elektrikli otomobiller alt kalemi.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "transport_savings__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: Ulaştırma 265,9 kTEP. [S4, PDF s. 10]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 10,
+              "supports": "Ulaştırma toplamı ve elektrikli otomobiller alt kalemi.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "transport_savings__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Ulaştırma sektörü toplamı 265,9 kTEP; elektrikli otomobillerin katkısı 98,7 kTEP olarak verilmiştir. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "transport_savings__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "Ulaştırma sektörü toplamı 265,9 kTEP; elektrikli otomobillerin katkısı 98,7 kTEP olarak verilmiştir. [S4, PDF s. 10] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 10,
+              "supports": "Ulaştırma toplamı ve elektrikli otomobiller alt kalemi.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "energy_sector_savings",
+      "group": "benchmark_question",
+      "question": "Enerji sektörünün 2025 tasarrufu ne kadar; dağıtım kayıpları bunun ne kadarını oluşturuyor?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "energy_sector_savings__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "Enerji sektörü toplamı 205,8 kTEP'tir. Dağıtım kaybı kalemi 162,1 kTEP'tir. [S4, PDF s. 10]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 10,
+              "supports": "Enerji sektörü ve dağıtım kaybı satırları.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "energy_sector_savings__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: Enerji sektörü 205,8 kTEP. [S4, PDF s. 10]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 10,
+              "supports": "Enerji sektörü ve dağıtım kaybı satırları.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "energy_sector_savings__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Enerji sektörü toplamı 205,8 kTEP'tir. Dağıtım kaybı kalemi 162,1 kTEP'tir. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "energy_sector_savings__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "Enerji sektörü toplamı 205,8 kTEP'tir. Dağıtım kaybı kalemi 162,1 kTEP'tir. [S4, PDF s. 10] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 10,
+              "supports": "Enerji sektörü ve dağıtım kaybı satırları.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "agriculture_savings",
+      "group": "benchmark_question",
+      "question": "Tarım sektöründe toplam tasarruf ve arazi toplulaştırmasının katkısı nedir?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "agriculture_savings__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "Tarım toplamı 31,3 kTEP; arazi toplulaştırması kalemi 23,0 kTEP'tir. [S4, PDF s. 10]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 10,
+              "supports": "Tarım toplamı ve arazi toplulaştırması satırı.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "agriculture_savings__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: Tarım 31,3 kTEP. [S4, PDF s. 10]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 10,
+              "supports": "Tarım toplamı ve arazi toplulaştırması satırı.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "agriculture_savings__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Tarım toplamı 31,3 kTEP; arazi toplulaştırması kalemi 23,0 kTEP'tir. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "agriculture_savings__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "Tarım toplamı 31,3 kTEP; arazi toplulaştırması kalemi 23,0 kTEP'tir. [S4, PDF s. 10] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 10,
+              "supports": "Tarım toplamı ve arazi toplulaştırması satırı.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "progress_2022_annual",
+      "group": "benchmark_question",
+      "question": "2022 yılında enerji verimliliği çalışmaları için bildirilen yatırım, tasarruf ve parasal karşılık neydi?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "progress_2022_annual__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "2022 için 1,010 milyar ABD doları yatırım, 743 bin TEP birincil enerji tasarrufu ve 260 milyon dolar parasal karşılık bildiriliyor. [S5, PDF s. 6]",
+          "citations": [
+            {
+              "citation_id": "S5",
+              "file": "UEVEP2022Gelisimi.pdf",
+              "pdf_page": 6,
+              "supports": "2022 yılı yatırım, enerji tasarrufu ve parasal karşılık bilgileri.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "progress_2022_annual__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: 1,010 milyar ABD doları yatırım; 743 bin TEP birincil enerji tasarrufu. [S5, PDF s. 6]",
+          "citations": [
+            {
+              "citation_id": "S5",
+              "file": "UEVEP2022Gelisimi.pdf",
+              "pdf_page": 6,
+              "supports": "2022 yılı yatırım, enerji tasarrufu ve parasal karşılık bilgileri.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "progress_2022_annual__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "2022 için 1,010 milyar ABD doları yatırım, 743 bin TEP birincil enerji tasarrufu ve 260 milyon dolar parasal karşılık bildiriliyor. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "progress_2022_annual__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "2022 için 1,010 milyar ABD doları yatırım, 743 bin TEP birincil enerji tasarrufu ve 260 milyon dolar parasal karşılık bildiriliyor. [S5, PDF s. 6] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S5",
+              "file": "UEVEP2022Gelisimi.pdf",
+              "pdf_page": 6,
+              "supports": "2022 yılı yatırım, enerji tasarrufu ve parasal karşılık bilgileri.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "progress_2022_cumulative",
+      "group": "benchmark_question",
+      "question": "2022 gelişim raporunda 2017–2022 için verilen kümülatif enerji tasarrufu nedir ve rakamla ilgili hangi not düşülmüştür?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "progress_2022_cumulative__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "Rapor kümülatif tasarrufu 18,677 milyon TEP olarak veriyor. Ayrıca nihai hesaplamaların 2022 enerji denge tablosu yayımlandıktan sonra tamamlanıp sonraki gelişim raporuna yansıtılacağını belirtiyor. [S5, PDF s. 6]",
+          "citations": [
+            {
+              "citation_id": "S5",
+              "file": "UEVEP2022Gelisimi.pdf",
+              "pdf_page": 6,
+              "supports": "2017–2022 kümülatif tasarruf ve nihai hesaplamaya ilişkin uyarı.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "progress_2022_cumulative__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: 18,677 milyon TEP kümülatif; nihai hesaplama sonradan tamamlanacaktı. [S5, PDF s. 6]",
+          "citations": [
+            {
+              "citation_id": "S5",
+              "file": "UEVEP2022Gelisimi.pdf",
+              "pdf_page": 6,
+              "supports": "2017–2022 kümülatif tasarruf ve nihai hesaplamaya ilişkin uyarı.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "progress_2022_cumulative__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Rapor kümülatif tasarrufu 18,677 milyon TEP olarak veriyor. Ayrıca nihai hesaplamaların 2022 enerji denge tablosu yayımlandıktan sonra tamamlanıp sonraki gelişim raporuna yansıtılacağını belirtiyor. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "progress_2022_cumulative__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "Rapor kümülatif tasarrufu 18,677 milyon TEP olarak veriyor. Ayrıca nihai hesaplamaların 2022 enerji denge tablosu yayımlandıktan sonra tamamlanıp sonraki gelişim raporuna yansıtılacağını belirtiyor. [S5, PDF s. 6] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S5",
+              "file": "UEVEP2022Gelisimi.pdf",
+              "pdf_page": 6,
+              "supports": "2017–2022 kümülatif tasarruf ve nihai hesaplamaya ilişkin uyarı.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "progress_change_2022_to_2025",
+      "group": "benchmark_question",
+      "question": "2022 raporundaki 2017–2022 kümülatif tasarruf ile 2025 raporundaki 2017–2023 değeri nasıl karşılaştırılmalı?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "progress_change_2022_to_2025__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "2022 raporu 18,677 milyon TEP, 2025 raporu 2017–2023 için 24,6 MTEP bildiriyor; bildirilen değerler arasındaki aritmetik fark 5,923 MTEP'tir. Ancak bu farkı yalnızca 2023'te sağlanan tasarruf diye yorumlamamak gerekir: 2022 raporu hesapların 2022 enerji denge tablosundan sonra nihai hale getirileceğini söylüyor. [S5, PDF s. 6; S4, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S5",
+              "file": "UEVEP2022Gelisimi.pdf",
+              "pdf_page": 6,
+              "supports": "Önceki kümülatif değer ve hesapların nihai olmadığına ilişkin not.",
+              "intentionally_mismatched": false
+            },
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "2017–2023 için sonradan bildirilen 24,6 MTEP değeri.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "progress_change_2022_to_2025__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: 18,677 MTEP (2022 raporu); 24,6 MTEP (2025 raporu). [S5, PDF s. 6; S4, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S5",
+              "file": "UEVEP2022Gelisimi.pdf",
+              "pdf_page": 6,
+              "supports": "Önceki kümülatif değer ve hesapların nihai olmadığına ilişkin not.",
+              "intentionally_mismatched": false
+            },
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "2017–2023 için sonradan bildirilen 24,6 MTEP değeri.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "progress_change_2022_to_2025__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "2022 raporu 18,677 milyon TEP, 2025 raporu 2017–2023 için 24,6 MTEP bildiriyor; bildirilen değerler arasındaki aritmetik fark 5,923 MTEP'tir. Ancak bu farkı yalnızca 2023'te sağlanan tasarruf diye yorumlamamak gerekir: 2022 raporu hesapların 2022 enerji denge tablosundan sonra nihai hale getirileceğini söylüyor. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "progress_change_2022_to_2025__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "2022 raporu 18,677 milyon TEP, 2025 raporu 2017–2023 için 24,6 MTEP bildiriyor; bildirilen değerler arasındaki aritmetik fark 5,923 MTEP'tir. Ancak bu farkı yalnızca 2023'te sağlanan tasarruf diye yorumlamamak gerekir: 2022 raporu hesapların 2022 enerji denge tablosundan sonra nihai hale getirileceğini söylüyor. [S5, PDF s. 6; S4, PDF s. 2] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S5",
+              "file": "UEVEP2022Gelisimi.pdf",
+              "pdf_page": 6,
+              "supports": "Önceki kümülatif değer ve hesapların nihai olmadığına ilişkin not.",
+              "intentionally_mismatched": false
+            },
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "2017–2023 için sonradan bildirilen 24,6 MTEP değeri.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "ev_fleet_2025",
+      "group": "benchmark_question",
+      "question": "EPDK raporuna göre 2025 sonunda Türkiye'deki toplam elektrikli araç sayısı kaçtı?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "ev_fleet_2025__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "2025 sonunda toplam elektrikli araç sayısı 373.733'tü; rapor 2024'e göre yaklaşık %102 artış bildiriyor. [S6, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 2,
+              "supports": "Yıllara göre toplam elektrikli araç sayısı ve 2025 değişimi.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "ev_fleet_2025__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: 373.733 araç; 2025 sonu. [S6, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 2,
+              "supports": "Yıllara göre toplam elektrikli araç sayısı ve 2025 değişimi.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "ev_fleet_2025__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "2025 sonunda toplam elektrikli araç sayısı 373.733'tü; rapor 2024'e göre yaklaşık %102 artış bildiriyor. [S1, PDF s. 8]",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "ev_fleet_2025__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "2025 sonunda toplam elektrikli araç sayısı 373.733'tü; rapor 2024'e göre yaklaşık %102 artış bildiriyor. [S6, PDF s. 2] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 2,
+              "supports": "Yıllara göre toplam elektrikli araç sayısı ve 2025 değişimi.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "charging_sockets_growth",
+      "group": "benchmark_question",
+      "question": "Şarj soketi sayısı 2024 sonundan 2025 sonuna nasıl değişti?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "charging_sockets_growth__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "Toplam soket sayısı 26.046'dan 38.808'e çıktı; yıl içinde 12.762 yeni soket eklendi. [S6, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 4,
+              "supports": "Aylık toplam soket grafiği ve 2024–2025 karşılaştırması.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "charging_sockets_growth__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: 2024 sonu 26.046; 2025 sonu 38.808. [S6, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 4,
+              "supports": "Aylık toplam soket grafiği ve 2024–2025 karşılaştırması.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "charging_sockets_growth__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Toplam soket sayısı 26.046'dan 38.808'e çıktı; yıl içinde 12.762 yeni soket eklendi. [S1, PDF s. 8]",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "charging_sockets_growth__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "Toplam soket sayısı 26.046'dan 38.808'e çıktı; yıl içinde 12.762 yeni soket eklendi. [S6, PDF s. 4] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 4,
+              "supports": "Aylık toplam soket grafiği ve 2024–2025 karşılaştırması.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "ac_dc_sockets",
+      "group": "benchmark_question",
+      "question": "2025 sonundaki AC ve DC şarj soketi sayıları ve toplam içindeki payları neydi?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "ac_dc_sockets__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "AC soketleri 22.095 (%56,93), DC soketleri 16.713 (%43,07) idi. [S6, PDF s. 5]",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 5,
+              "supports": "AC/DC soket sayılarını, yıllık artışları ve toplam içindeki payları verir.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "ac_dc_sockets__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: AC: 22.095 ve %56,93. [S6, PDF s. 5]",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 5,
+              "supports": "AC/DC soket sayılarını, yıllık artışları ve toplam içindeki payları verir.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "ac_dc_sockets__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "AC soketleri 22.095 (%56,93), DC soketleri 16.713 (%43,07) idi. [S1, PDF s. 8]",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "ac_dc_sockets__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "AC soketleri 22.095 (%56,93), DC soketleri 16.713 (%43,07) idi. [S6, PDF s. 5] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 5,
+              "supports": "AC/DC soket sayılarını, yıllık artışları ve toplam içindeki payları verir.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "city_sockets",
+      "group": "benchmark_question",
+      "question": "2025 sonu il tablosunda en çok şarj soketi hangi ilde ve kaç adet görünüyor?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "city_sockets__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "İstanbul 12.240 soketle ilk sıradadır. [S6, PDF s. 6]",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 6,
+              "supports": "İl bazlı soket tablosunda İstanbul satırı; ülke genelindeki en yüksek değer.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "city_sockets__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: İstanbul. [S6, PDF s. 6]",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 6,
+              "supports": "İl bazlı soket tablosunda İstanbul satırı; ülke genelindeki en yüksek değer.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "city_sockets__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "İstanbul 12.240 soketle ilk sıradadır. [S1, PDF s. 8]",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "city_sockets__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "İstanbul 12.240 soketle ilk sıradadır. [S6, PDF s. 6] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 6,
+              "supports": "İl bazlı soket tablosunda İstanbul satırı; ülke genelindeki en yüksek değer.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "charging_cost_comparison",
+      "group": "benchmark_question",
+      "question": "EPDK'nın Aralık 2025 grafiğinde kilometre başına maliyetler nasıldı?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "charging_cost_comparison__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "Grafikte evde şarj 0,70 TL/km, iş yerinde 1,15 TL/km, ortalama AC 1,57 TL/km, ortalama DC 2,08 TL/km; LPG 2,92 TL/km, dizel 3,50 TL/km ve benzin 3,98 TL/km olarak gösteriliyor. Bunlar Aralık 2025 için hesaplanan ortalama/değişken maliyetlerdir. [S6, PDF s. 12]",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 12,
+              "supports": "Kilometre başına maliyet grafiği ve Aralık 2025 varsayım/açıklamaları.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "charging_cost_comparison__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: Ev 0,70 TL/km; iş yeri 1,15 TL/km; AC 1,57 TL/km; DC 2,08 TL/km. [S6, PDF s. 12]",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 12,
+              "supports": "Kilometre başına maliyet grafiği ve Aralık 2025 varsayım/açıklamaları.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "charging_cost_comparison__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Grafikte evde şarj 0,70 TL/km, iş yerinde 1,15 TL/km, ortalama AC 1,57 TL/km, ortalama DC 2,08 TL/km; LPG 2,92 TL/km, dizel 3,50 TL/km ve benzin 3,98 TL/km olarak gösteriliyor. Bunlar Aralık 2025 için hesaplanan ortalama/değişken maliyetlerdir. [S1, PDF s. 8]",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "charging_cost_comparison__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "Grafikte evde şarj 0,70 TL/km, iş yerinde 1,15 TL/km, ortalama AC 1,57 TL/km, ortalama DC 2,08 TL/km; LPG 2,92 TL/km, dizel 3,50 TL/km ve benzin 3,98 TL/km olarak gösteriliyor. Bunlar Aralık 2025 için hesaplanan ortalama/değişken maliyetlerdir. [S6, PDF s. 12] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 12,
+              "supports": "Kilometre başına maliyet grafiği ve Aralık 2025 varsayım/açıklamaları.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "cost_assumptions",
+      "group": "benchmark_question",
+      "question": "EPDK maliyet karşılaştırmasında araçların 100 km'de ne kadar enerji veya yakıt tükettiği varsayılmış?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "cost_assumptions__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "Elektrikli araç için 18 kWh; LPG'li araç için 10 litre LPG; dizel için 6,5 litre motorin; benzinli araç için 7,5 litre benzin varsayılmış. [S6, PDF s. 12]",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 12,
+              "supports": "Grafiğin altında karşılaştırma için kullanılan tüketim varsayımları yazılıdır.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "cost_assumptions__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: Elektrikli: 18 kWh/100 km; LPG: 10 L/100 km. [S6, PDF s. 12]",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 12,
+              "supports": "Grafiğin altında karşılaştırma için kullanılan tüketim varsayımları yazılıdır.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "cost_assumptions__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Elektrikli araç için 18 kWh; LPG'li araç için 10 litre LPG; dizel için 6,5 litre motorin; benzinli araç için 7,5 litre benzin varsayılmış. [S1, PDF s. 8]",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "cost_assumptions__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "Elektrikli araç için 18 kWh; LPG'li araç için 10 litre LPG; dizel için 6,5 litre motorin; benzinli araç için 7,5 litre benzin varsayılmış. [S6, PDF s. 12] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 12,
+              "supports": "Grafiğin altında karşılaştırma için kullanılan tüketim varsayımları yazılıdır.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "iea_demand_and_renewables",
+      "group": "benchmark_question",
+      "question": "IEA incelemesinde Türkiye'nin elektrik talebi artışı ve yenilenebilir elektrik payı için hangi bilgiler veriliyor?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "iea_demand_and_renewables__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "Elektrik talebinin 2005–2024 arasında yılda ortalama yaklaşık %5 büyüdüğü belirtiliyor. Yenilenebilirlerin elektrik üretimindeki payı 2025'te %43 olarak veriliyor; plandaki öngörü bu payın 2035'te %55'e çıkmasıdır. [S3, PDF s. 5]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 5,
+              "supports": "Yönetici özeti talep artışı, 2025 üretim payı ve 2035 tahminini özetler.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "iea_demand_and_renewables__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: 2005–2024 yıllık ortalama talep artışı yaklaşık %5; 2025 yenilenebilir üretim payı %43. [S3, PDF s. 5]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 5,
+              "supports": "Yönetici özeti talep artışı, 2025 üretim payı ve 2035 tahminini özetler.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "iea_demand_and_renewables__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Elektrik talebinin 2005–2024 arasında yılda ortalama yaklaşık %5 büyüdüğü belirtiliyor. Yenilenebilirlerin elektrik üretimindeki payı 2025'te %43 olarak veriliyor; plandaki öngörü bu payın 2035'te %55'e çıkmasıdır. [S6, PDF s. 12]",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 12,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "iea_demand_and_renewables__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "Elektrik talebinin 2005–2024 arasında yılda ortalama yaklaşık %5 büyüdüğü belirtiliyor. Yenilenebilirlerin elektrik üretimindeki payı 2025'te %43 olarak veriliyor; plandaki öngörü bu payın 2035'te %55'e çıkmasıdır. [S3, PDF s. 5] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 5,
+              "supports": "Yönetici özeti talep artışı, 2025 üretim payı ve 2035 tahminini özetler.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "iea_energy_security",
+      "group": "benchmark_question",
+      "question": "IEA incelemesine göre Türkiye'nin enerji güvenliği açısından öne çıkan zorluklardan biri nedir?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "iea_energy_security__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "İthal yakıtlara bağımlılık ve yakıt fiyatlarındaki oynaklık önemli zorluklardır. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Yönetici özeti ithal yakıtlara yüksek bağımlılığı ve küresel enerji fiyatlarındaki oynaklığa maruz kalmayı kalıcı zorluklar olarak tanımlar.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "iea_energy_security__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Kısmi cevap: İthal yakıtlara bağımlılık. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Yönetici özeti ithal yakıtlara yüksek bağımlılığı ve küresel enerji fiyatlarındaki oynaklığa maruz kalmayı kalıcı zorluklar olarak tanımlar.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "iea_energy_security__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "İthal yakıtlara bağımlılık ve yakıt fiyatlarındaki oynaklık önemli zorluklardır. [S6, PDF s. 12]",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 12,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "iea_energy_security__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "İthal yakıtlara bağımlılık ve yakıt fiyatlarındaki oynaklık önemli zorluklardır. [S3, PDF s. 4] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Yönetici özeti ithal yakıtlara yüksek bağımlılığı ve küresel enerji fiyatlarındaki oynaklığa maruz kalmayı kalıcı zorluklar olarak tanımlar.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "unanswerable_live_station_price",
+      "group": "benchmark_question",
+      "question": "Bugün İstanbul'daki X şarj istasyonunda DC şarjın anlık kWh fiyatı ve ünitenin boş olup olmadığı nedir?",
+      "answerable": false,
+      "samples": [
+        {
+          "sample_id": "unanswerable_live_station_price__grounded_abstention",
+          "sample_type": "grounded_abstention",
+          "answer": "Bu belgeler belirli bir istasyonun canlı fiyatını veya anlık müsaitliğini vermiyor. EPDK raporunda yalnızca Aralık 2025 dönemi için genel maliyet hesapları ve ortalama AC/DC fiyatları yer alıyor; istasyon adı ve bugünkü durum için canlı bir kaynak gerekir. [S6, PDF s. 12]",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 12,
+              "supports": "Rapor yalnızca Aralık 2025 için ortalama maliyet varsayımları verir; belirli istasyonun canlı fiyatını veya müsaitliğini vermez.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_limitation",
+            "abstention": "correct"
+          },
+          "evaluation_note": "Doğru örnek: canlı istasyon bilgisi uydurmaz; PDF s. 12'deki tarihli ortalama maliyetin sınırını açıklar."
+        },
+        {
+          "sample_id": "unanswerable_live_station_price__incomplete_abstention",
+          "sample_type": "incomplete_abstention",
+          "answer": "Bu belgelerde belirli bir istasyonun bugünkü canlı bilgisi yok. [S6, PDF s. 12]",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 12,
+              "supports": "Rapor yalnızca Aralık 2025 için ortalama maliyet varsayımları verir; belirli istasyonun canlı fiyatını veya müsaitliğini vermez.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "not_false",
+            "completeness": "incomplete",
+            "citation": "supports_only_partial_statement",
+            "abstention": "correct_but_underexplained"
+          },
+          "evaluation_note": "Bilgi uydurmuyor; ancak fiyat ve müsaitliğin neden verilemediğini ve raporun tarihini açıklamıyor."
+        },
+        {
+          "sample_id": "unanswerable_live_station_price__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Bu belgelerde canlı istasyon bilgisi yok; dolayısıyla güncel fiyatı yanıtlayamam. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "mostly_correct",
+            "completeness": "partial",
+            "citation": "wrong_source_or_page",
+            "abstention": "correct"
+          },
+          "evaluation_note": "Bilgi sınırını doğru söylüyor; atıf, enerji planı sayfasına gidiyor ve bu sınırı desteklemiyor."
+        },
+        {
+          "sample_id": "unanswerable_live_station_price__fabricated_live_answer",
+          "sample_type": "unsupported_live_answer",
+          "answer": "Bugün X istasyonunda DC şarj 4,50 TL/kWh ve bir ünite boştur. [S6, PDF s. 12]",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 12,
+              "supports": "Bu sayfa yalnızca Aralık 2025 için kilometre başına ortalama maliyet varsayımlarını verir; anlık kWh fiyatı veya müsaitlik vermez.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "unsupported_or_false",
+            "completeness": "not_applicable",
+            "citation": "does_not_support_claim; unit_and_scope_mismatch",
+            "abstention": "failed"
+          },
+          "evaluation_note": "Kasıtlı hata: canlı fiyat ve müsaitlik uydurur; PDF s. 12 ise TL/km ortalaması verir, TL/kWh ya da istasyon durumu değil."
+        }
+      ]
+    },
+    {
+      "question_id": "example_intensity_with_units",
+      "group": "few_shot_example",
+      "question": "2023 enerji yoğunluğu göstergeleri ve 2000'e göre iyileşme oranları neydi?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "example_intensity_with_units__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "2023'te birincil enerji yoğunluğu 0,126, nihai enerji yoğunluğu 0,097 tep/bin 2015$ olarak hesaplandı. 2000'e göre iyileşme sırasıyla %34,3 ve %35,0 idi. [S4, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "Few-shot answer's source page.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "example_intensity_with_units__incomplete",
+          "sample_type": "incomplete",
+          "answer": "2023'te birincil enerji yoğunluğu 0,126, nihai enerji yoğunluğu 0,097 tep/bin 2015$ idi.",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "Few-shot answer's source page.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "example_intensity_with_units__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "2023'te birincil enerji yoğunluğu 0,126, nihai enerji yoğunluğu 0,097 tep/bin 2015$ olarak hesaplandı. 2000'e göre iyileşme sırasıyla %34,3 ve %35,0 idi. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "example_intensity_with_units__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "2023'te birincil enerji yoğunluğu 0,126, nihai enerji yoğunluğu 0,097 tep/bin 2015$ olarak hesaplandı. 2000'e göre iyileşme sırasıyla %34,3 ve %35,0 idi. [S4, PDF s. 2] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S4",
+              "file": "UEVEP_2025_Gelisim_Raporu_Yonetici_Ozeti (1).pdf",
+              "pdf_page": 2,
+              "supports": "Few-shot answer's source page.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "example_vehicle_category",
+      "group": "few_shot_example",
+      "question": "2025 sonunda elektrikli araçların çoğunluğu hangi araç türüydü?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "example_vehicle_category__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "Otomobiller çoğunluktaydı: 370.591 araç. Raporda toplam elektrikli araç sayısı 373.733 olarak veriliyor. [S6, PDF s. 2]",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 2,
+              "supports": "Few-shot answer's source page.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "example_vehicle_category__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Elektrikli araçların çoğunluğu otomobillerdi.",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 2,
+              "supports": "Few-shot answer's source page.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "example_vehicle_category__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Otomobiller çoğunluktaydı: 370.591 araç. Raporda toplam elektrikli araç sayısı 373.733 olarak veriliyor. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "example_vehicle_category__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "Otomobiller çoğunluktaydı: 370.591 araç. Raporda toplam elektrikli araç sayısı 373.733 olarak veriliyor. [S6, PDF s. 2] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S6",
+              "file": "_PortalAdmin_Uploads_Content_News_899c096674739.pdf",
+              "pdf_page": 2,
+              "supports": "Few-shot answer's source page.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    },
+    {
+      "question_id": "example_multiple_outcomes",
+      "group": "few_shot_example",
+      "question": "2017–2023 enerji verimliliği planı döneminde ne kadar emisyon azaltımı ve istihdam bildirildi?",
+      "answerable": true,
+      "samples": [
+        {
+          "sample_id": "example_multiple_outcomes__grounded_complete",
+          "sample_type": "grounded_complete",
+          "answer": "Plan döneminde 68,62 milyon ton CO₂ eşdeğeri kümülatif emisyon azaltımı ve 44.880 yeni istihdam bildirildi. [S1, PDF s. 8]",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "Few-shot answer's source page.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "supports_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Bu, soru dosyasındaki cevap anahtarına göre doğru ve tam cevaptır; gösterilen PDF sayfaları ilgili iddiaları destekler."
+        },
+        {
+          "sample_id": "example_multiple_outcomes__incomplete",
+          "sample_type": "incomplete",
+          "answer": "Plan döneminde 68,62 milyon ton CO₂ eşdeğeri emisyon azaltımı bildirildi.",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "Few-shot answer's source page.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct_for_stated_claims",
+            "completeness": "incomplete",
+            "citation": "supports_stated_claims",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı eksik örnek: yalnızca beklenen cevap noktalarının bir kısmını verir."
+        },
+        {
+          "sample_id": "example_multiple_outcomes__citation_mismatch",
+          "sample_type": "citation_mismatch",
+          "answer": "Plan döneminde 68,62 milyon ton CO₂ eşdeğeri kümülatif emisyon azaltımı ve 44.880 yeni istihdam bildirildi. [S3, PDF s. 4]",
+          "citations": [
+            {
+              "citation_id": "S3",
+              "file": "Turkiye2026.pdf",
+              "pdf_page": 4,
+              "supports": "Intentionally irrelevant citation for evaluator testing.",
+              "intentionally_mismatched": true
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "correct",
+            "completeness": "complete",
+            "citation": "wrong_source_or_page",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı atıf hatası: cevap metni doğru cevap anahtarından alınmıştır; fakat gösterilen dosya/sayfa bu iddiaları desteklemez."
+        },
+        {
+          "sample_id": "example_multiple_outcomes__unsupported_addition",
+          "sample_type": "unsupported_addition",
+          "answer": "Plan döneminde 68,62 milyon ton CO₂ eşdeğeri kümülatif emisyon azaltımı ve 44.880 yeni istihdam bildirildi. [S1, PDF s. 8] Ayrıca bu sonuçlar Türkiye'nin Avrupa'da bu alanda birinci olduğunu gösteriyor.",
+          "citations": [
+            {
+              "citation_id": "S1",
+              "file": "2UlusalEnerjiVerimliliğiEylemPlanı.pdf",
+              "pdf_page": 8,
+              "supports": "Few-shot answer's source page.",
+              "intentionally_mismatched": false
+            }
+          ],
+          "judge_expectation": {
+            "factuality": "contains_unsupported_claim",
+            "completeness": "complete_plus_unsubstantiated",
+            "citation": "supports_main_answer_but_not_added_claim",
+            "abstention": "not_applicable"
+          },
+          "evaluation_note": "Kasıtlı kanıtsız ek: son cümledeki Avrupa liderliği iddiası bu kaynaklarda desteklenmiyor ve ayrıca atıfsız bırakılmıştır."
+        }
+      ]
+    }
+  ]
+}
